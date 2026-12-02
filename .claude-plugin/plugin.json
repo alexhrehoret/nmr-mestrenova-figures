@@ -1,0 +1,11 @@
+{
+  "name": "nmr-mestrenova-figures",
+  "description": "MestReNova-style NMR figures (1H, 13C, HSQC, COSY, HMBC) from Bruker data, with a precheck that validates the Experimental peak list against the spectrum.",
+  "version": "1.0.0",
+  "author": { "name": "alexhrehoret", "url": "https://github.com/alexhrehoret" },
+  "homepage": "https://github.com/alexhrehoret/nmr-mestrenova-figures",
+  "repository": "https://github.com/alexhrehoret/nmr-mestrenova-figures",
+  "license": "MIT",
+  "keywords": ["nmr", "mestrenova", "bruker", "chemistry", "spectroscopy"],
+  "skills": ["./"]
+}

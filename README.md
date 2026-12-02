@@ -186,15 +186,28 @@ output: output
 
 Tested on ¹H, ¹³C and 2D spectra from an ongoing project. On a 29-region ¹H spectrum, the automatic integration over the author's MestReNova regions reproduced the hand-made values within ±0.1 H in 27 of 29 regions; the automatic zooms reproduced the author's hand-made panel; and it found a doublet listed as 7.95 (J = 8.1 Hz) that is actually at 7.935 (J = 8.4 Hz). On a ¹³C spectrum it stopped with FAIL after detecting a uniform offset between list and spectrum.
 
-## Using it as a Claude Code skill
+## Using it with Claude Code
 
-Clone it into your skills folder:
+Install it as a plugin (Claude Code 2.1.275 or later):
+
+```
+/plugin install nmr-mestrenova-figures --marketplace alexhrehoret/nmr-mestrenova-figures
+```
+
+On older versions, add the marketplace first:
+
+```
+/plugin marketplace add alexhrehoret/nmr-mestrenova-figures
+/plugin install nmr-mestrenova-figures@nmr-mestrenova-figures
+```
+
+Or, without the plugin system, clone it into your skills folder (use one method, not both):
 
 ```bash
 git clone https://github.com/alexhrehoret/nmr-mestrenova-figures ~/.claude/skills/nmr-mestrenova-figures
 ```
 
-Claude then follows `SKILL.md`: precheck first, stop and explain on FAIL, run, read the report, and show the figure with every warning summarized. Personal notes (paths, project-specific lessons) can go in a `LOCAL_NOTES.md` next to `SKILL.md`; it is git-ignored and Claude reads it if present.
+Claude then follows `SKILL.md`: precheck first, stop and explain on FAIL, run, read the report, and show the figure with every warning summarized. You still need the Python environment from [Requirements](#requirements). Personal notes (paths, project-specific lessons) can go in a `LOCAL_NOTES.md` next to `SKILL.md`; it is git-ignored and Claude reads it if present (with the cloned install).
 
 ## Stack
 
@@ -208,6 +221,7 @@ Claude then follows `SKILL.md`: precheck first, stop and explain on FAIL, run, r
 ```
 README.md                    this file
 SKILL.md                     instructions for Claude Code
+.claude-plugin/              plugin and marketplace manifests
 templates/sheet_template.yaml
 scripts/
 ├── nmr.py                   main program (new | sheet)

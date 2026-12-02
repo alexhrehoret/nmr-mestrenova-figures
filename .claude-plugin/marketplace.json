@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nmr-mestrenova-figures",
+  "description": "MestReNova-style NMR figures from Bruker data, as a Claude Code skill.",
+  "owner": { "name": "alexhrehoret", "url": "https://github.com/alexhrehoret" },
+  "plugins": [
+    {
+      "name": "nmr-mestrenova-figures",
+      "description": "MestReNova-style NMR figures (1H, 13C, HSQC, COSY, HMBC) from Bruker data, with a precheck that validates the Experimental peak list against the spectrum.",
+      "source": "./",
+      "category": "science",
+      "homepage": "https://github.com/alexhrehoret/nmr-mestrenova-figures"
+    }
+  ]
+}
