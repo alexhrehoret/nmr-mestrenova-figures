@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Generated output
+output/
+regenerada*/
+# Local data and notes: never published
+ejemplos/
+examples/private/
+NOTAS_LOCALES.md
+LOCAL_NOTES.md

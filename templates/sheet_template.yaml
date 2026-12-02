@@ -1,0 +1,41 @@
+# NMR figure sheet. One sheet = one figure. Paths are relative to this sheet.
+# Fields marked «required» must be filled in; the rest have defaults.
+
+name: COMPOUND                 # required: compound name (used in the caption)
+figure: S00                    # required: figure number (names the output files)
+
+data: "__EXPERIMENT__"         # required: Bruker experiment folder (the one with acqus)
+procno: 1                      # usually pdata/1
+nucleus: __NUCLEUS__           # 1H or 13C; checked against acqus
+solvent: __SOLVENT__           # checked against acqus and the list
+caption_temperature:           # temperature stated in the caption (K), compared with acqus
+
+structure:                     # required (or «structure: none», with a warning)
+  cdxml: path/to/file.cdxml    #   a ChemDraw .cdxml...
+  formula: C9H10O2             #   ...and the formula to pick the molecule if there are several
+  # smiles: "COc1ccc(cc1)C(C)=O"   # or a SMILES instead
+
+# required: the peak list exactly as in the Experimental section (MestReNova format)
+peak_list: |
+  ¹H NMR (400 MHz, CDCl₃) δ 7.94 (d, J = 8.9 Hz, 2H, H-2,6), 6.93 (d, J = 8.9 Hz, 2H, H-3,5), 3.87 (s, 3H, OCH₃), 2.56 (s, 3H, COCH₃).
+
+integrals:
+  mode: auto                   # auto: integrated automatically | copy: those of an existing figure
+  reference:                   # empty = fit to theory; a signal δ that fixes the H count; or «total»
+  # regions: [[7.98, 7.90], [6.97, 6.89]]   # only with «copy»
+  # values: [2.00, 2.03]                    # only with «copy»
+
+zooms: auto                    # auto | no | list of panels, each with its windows:
+                               #   [[[5.30, 5.10], [4.90, 4.55]], [[2.20, 1.30]]]
+labels_in_zooms: false         # SI zooms usually have no labels
+axis: auto                     # auto or [hi, lo], e.g. [8.5, 0.0]
+
+measured_reference:            # only if automatic calibration fails: δ where the solvent appears
+extra_impurities: []           # e.g. [{name: "TBAF", 1H: [3.20, 1.60, 1.40, 1.00]}]
+tolerances:
+  J_hz: 1.5                    # how far each line may be from the theoretical one
+  search_ppm: 0.015            # how far the centre may be from the list δ
+  c13_ppm: 0.12                # ¹³C: maximum distance between the list δ and the peak
+
+override: false                # true = continue even if the precheck says FAIL
+output: output                 # folder where figures and report are written
